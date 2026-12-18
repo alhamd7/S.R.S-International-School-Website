@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16324f">
+  <meta name="author" content="Alhamd Ansari">
+  <script>try { var t = localStorage.getItem("srs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <title>S.R.S Science Exhibition 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Theme ---------- */
+    :root {
+      --navy: #16324f; --yellow: #f2b705; --sage: #5e8c6a;
+      --bg: #f7f9fc; --card: #ffffff; --ink: #1d2733; --muted: #55606d;
+      --line: #dbe3ec; --field: #b9c5d3; --head: #16324f; --star: #b98700;
+      --font-head: "Bricolage Grotesque", "Noto Sans Devanagari", "Noto Sans Arabic", Arial, sans-serif;
+      --font-body: "Source Sans 3", "Noto Sans Devanagari", "Noto Sans Arabic", Arial, sans-serif;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] {
+      color-scheme: dark; --bg: #0e1824; --card: #162536; --ink: #e6edf5; --muted: #9db0c4;
+      --line: #27384b; --field: #3b516a; --head: #a9c8ea; --star: #f2b705;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark; --bg: #0e1824; --card: #162536; --ink: #e6edf5; --muted: #9db0c4;
+        --line: #27384b; --field: #3b516a; --head: #a9c8ea; --star: #f2b705;
+      }
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; -webkit-text-size-adjust: 100%; }
+    body { font: 400 1rem/1.6 var(--font-body); color: var(--ink); background: var(--bg); }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; }
+    h2 { font-size: 2rem; color: var(--head); margin-bottom: 20px; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    section { padding: 56px 20px; }
+    section:nth-of-type(even) { background: var(--card); }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    .muted { color: var(--muted); }
+
+    /* ---------- Header ---------- */
+    header { position: sticky; top: 0; z-index: 10; background: var(--navy); color: #fff; padding-top: env(safe-area-inset-top); }
+    .bar { max-width: 1100px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+    .brand { font: 800 1.15rem var(--font-head); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 18px; }
+    nav a { text-decoration: none; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; }
+    nav a:hover { border-color: var(--yellow); }
+    #menuBtn { display: none; background: none; border: 2px solid #fff; color: #fff; padding: 6px 12px; border-radius: 6px; font: inherit; cursor: pointer; }
+
+    /* ---------- Hero ---------- */
+    .hero { background: var(--navy); color: #fff; padding: 70px 20px 90px; }
+    .hero h1 { font-size: clamp(2.2rem, 7vw, 4.2rem); font-weight: 800; max-width: 14ch; }
+    .hero p { margin: 18px 0 28px; max-width: 48ch; font-size: 1.15rem; color: #d6e0ec; }
+    .btn { display: inline-block; background: var(--yellow); color: var(--navy); font: 700 1rem var(--font-body); padding: 12px 24px; border: 0; border-radius: 8px; text-decoration: none; cursor: pointer; -webkit-appearance: none; }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* ---------- Cards and grids ---------- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .fact { border-inline-start: 5px solid var(--sage); padding: 8px 16px; background: var(--bg); }
+    .fact b { display: block; font: 700 1.6rem var(--font-head); color: var(--head); }
+    .person { background: var(--card); border-top: 5px solid var(--yellow); border-radius: 10px; padding: 20px; }
+    section:nth-of-type(even) .person { background: var(--bg); }
+
+    .notice { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .date { flex: 0 0 74px; align-self: flex-start; text-align: center; background: var(--navy); color: #fff; border-radius: 8px; padding: 8px 4px; font-weight: 700; }
+    .date span { display: block; font: 700 1.5rem var(--font-head); }
+    .tag { display: inline-block; background: var(--sage); color: #fff; font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 4px; }
+
+    /* ---------- Tables ---------- */
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { background: var(--navy); color: #fff; font-family: var(--font-head); }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+
+    /* ---------- Forms (16px inputs stop iPhone zoom) ---------- */
+    form { display: grid; gap: 12px; }
+    label { font-weight: 600; }
+    input, textarea, select { width: 100%; padding: 10px; font: 400 16px var(--font-body); color: var(--ink); background: var(--card); border: 1px solid var(--field); border-radius: 6px; -webkit-appearance: none; appearance: none; }
+    section:nth-of-type(even) input, section:nth-of-type(even) textarea, section:nth-of-type(even) select { background: var(--bg); }
+    .row select { width: auto; min-width: 180px; }
+    .stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+    .stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .stars label { font-size: 2rem; line-height: 1; color: var(--field); cursor: pointer; }
+    .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: var(--yellow); }
+    .stars input:focus-visible + label { outline: 3px solid var(--yellow); border-radius: 4px; }
+    .thanks { display: none; background: var(--sage); color: #fff; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+    .fb-item { background: var(--bg); border-inline-start: 5px solid var(--yellow); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+    .fb-item .rate { color: var(--star); font-size: 1.1rem; }
+    .fb-item .meta { color: var(--muted); font-size: .9rem; }
+
+
+  /* ---------- Assistant ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip { background: var(--bg); color: var(--head); border: 2px solid var(--yellow); border-radius: 20px; padding: 4px 14px; font: 600 .9rem var(--font-body); cursor: pointer; }
+    .chip:hover { background: var(--yellow); color: var(--navy); }
+    #chatBox { height: 260px; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+    .bot, .me { max-width: 85%; padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; }
+    .bot { background: var(--bg); border-inline-start: 4px solid var(--sage); }
+    .me { background: var(--navy); color: #fff; margin-inline-start: auto; text-align: end; }
+    .chat-row { display: flex; gap: 8px; max-width: 640px; }
+
+    /* ---------- Team ---------- */
+    .team-card { text-align: center; }
+    .avatar { width: 110px; height: 110px; margin: 0 auto 12px; border-radius: 50%; object-fit: cover; background: var(--navy); color: #fff; display: grid; place-items: center; font: 700 2rem var(--font-head); }
+    .chip.active { background: var(--yellow); color: var(--navy); }
+    #teamFilters { margin-bottom: 20px; }
+
+    /* ---------- Map ---------- */
+    .map-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .map-frame { width: 100%; height: 320px; border: 0; border-radius: 10px; background: var(--line); }
+
+    /* ---------- Hero actions, language, registration, quiz ---------- */
+    [hidden] { display: none !important; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-ghost { background: transparent; color: #fff; border: 2px solid #fff; padding: 10px 22px; }
+    .theme-btn { background: none; border: 2px solid #fff; color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 1.2rem; line-height: 1.5; cursor: pointer; }
+    .lang { width: auto; padding: 4px 8px; color: #fff; background: transparent; border: 2px solid #fff; border-radius: 6px; font: 600 16px var(--font-body); -webkit-appearance: auto; appearance: auto; }
+    .lang option { color: #1d2733; background: #fff; }
+    [dir="rtl"] .stars { direction: ltr; }
+    .narrow { max-width: 480px; }
+    .methods { display: flex; flex-wrap: wrap; gap: 16px; }
+    .methods label, .check { display: flex; align-items: center; gap: 8px; }
+    .check { align-items: flex-start; font-weight: 400; }
+    .methods input, .check input { width: auto; -webkit-appearance: auto; appearance: auto; }
+    .error { color: #d6453a; font-weight: 600; }
+    .quiz-box { max-width: 640px; }
+    .opt { display: block; width: 100%; text-align: start; margin-bottom: 8px; padding: 12px; border: 2px solid var(--field); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+    .opt.right { border-color: var(--sage); background: var(--sage); color: #fff; }
+    .opt.wrong { border-color: #c0392b; background: #c0392b; color: #fff; }
+    .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; display: none; background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 20px; }
+
+    footer { background: var(--navy); color: #d6e0ec; text-align: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); }
+
+    @media (max-width: 1180px) {
+      #menuBtn { display: block; }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy); padding: 10px 20px 18px; }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; gap: 10px; }
+    }
+    @media (max-width: 860px) {
+      .split { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">S.R.S International School</a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#notices">Events</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#timetable">Timetable</a></li>
+        <li><a href="#exams">Exams</a></li>
+        <li><a href="#team">Our team</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#assistant">Ask us</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <select id="lang" class="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ur">اردو</option>
+      <option value="sa">संस्कृतम्</option>
+    </select>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">☾</button>
+    <button id="menuBtn" aria-label="Open menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Science Exhibition 2026</h1>
+      <p>Welcome to S.R.S International School. Explore our student projects, see school notices and ask our helper anything.</p>
+      <div class="hero-actions">
+        <a class="btn" id="seeEvents" href="#notices">See events</a>
+        <button class="btn btn-ghost" id="shareBtn" type="button">Share</button>
+        <button class="btn btn-ghost" id="icsBtn" type="button">Save the date</button>
+        <a class="btn btn-ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=S.R.S+Science+Exhibition+2026&amp;dates=20261219/20261220&amp;location=S.R.S+International+School,+Baresar,+Zamania,+Ghazipur" target="_blank" rel="noopener">Google Calendar</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About our school</h2>
+      <p>S.R.S International School in Baresar, Zamania, Ghazipur (U.P.), started in 2020 and has grown to about 1,000 students. We focus on strong basics, discipline, curiosity and confidence, and activities like this exhibition help every child learn, think and grow.</p>
+      <div class="grid" style="margin-top:24px">
+        <div class="fact"><b>2020</b>Year founded</div>
+        <div class="fact"><b>1,000+</b>Students</div>
+        <div class="fact"><b>30+</b>Teachers</div>
+        <div class="fact"><b>Nursery–10</b>Classes offered</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notices">
+    <div class="wrap">
+      <h2>Events and notices</h2>
+      <div id="noticeList"></div>
+    </div>
+  </section>
+
+  <section id="register">
+    <div class="wrap">
+      <h2>Visitor registration</h2>
+      <p id="regIntro" style="margin-bottom:20px">Register with your Gmail or Apple ID email, or continue as a guest. This only saves your name and email for the exhibition. No password is needed.</p>
+      <form id="regForm" class="narrow">
+        <div class="methods" role="radiogroup" aria-label="Registration method">
+          <label><input type="radio" name="method" value="gmail" checked> Gmail</label>
+          <label><input type="radio" name="method" value="apple"> Apple ID</label>
+          <label><input type="radio" name="method" value="guest"> <span id="mGuest">Guest</span></label>
+        </div>
+        <div><label for="regName">Your name</label><input id="regName" required autocomplete="name"></div>
+        <div>
+          <label for="regType">I am a</label>
+          <select id="regType">
+            <option value="student">Student</option><option value="parent">Parent</option>
+            <option value="teacher">Teacher</option><option value="guest">Guest</option>
+          </select>
+        </div>
+        <div id="emailBox"><label for="regEmail">Email</label><input id="regEmail" type="email" inputmode="email" autocomplete="email" required></div>
+        <label class="check"><input type="checkbox" id="regConsent" required> <span id="consentText">I agree to share my name and email with the school for this event.</span></label>
+        <button class="btn" id="regBtn" type="submit">Register</button>
+        <p id="regError" class="error" role="alert"></p>
+        <p id="regStatus" class="thanks" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="timetable">
+    <div class="wrap">
+      <h2>Class timetable</h2>
+      <div class="row">
+        <label for="classSelect">Select class:</label>
+        <select id="classSelect">
+          <option value="10">Class 10 (CBSE)</option>
+          <option value="9">Class 9 (CBSE)</option>
+          <option value="8">Class 8</option>
+        </select>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Period</th><th>Time</th><th>Subject</th></tr></thead>
+          <tbody id="ttBody"></tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:10px">School hours: 8:30 AM to 2:00 PM, Monday to Saturday.</p>
+    </div>
+  </section>
+
+  <section id="exams">
+    <div class="wrap">
+      <h2>Exam datesheet</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Subject</th><th>Key topics</th></tr></thead>
+          <tbody>
+            <tr><td>15 Dec</td><td><b>Computer Science</b></td><td>HTML, Python, Cyber Ethics</td></tr>
+            <tr><td>18 Dec</td><td><b>Science</b></td><td>Light, Electricity, Carbon</td></tr>
+            <tr><td>21 Dec</td><td><b>Mathematics</b></td><td>Trigonometry and Statistics</td></tr>
+            <tr><td>24 Dec</td><td><b>Social Science</b></td><td>History and Geography</td></tr>
+            <tr><td>27 Dec</td><td><b>English and Hindi</b></td><td>Grammar and Literature</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="Teachers">
+    <div class="wrap">
+      <h2>Our Teachers</h2>
+      <div class="chips" id="teamFilters"></div>
+      <div class="grid" id="teamGrid"></div>
+        <div class="person"><h3>Ujjwal Kumar Singh Sir</h3><p class="muted">Manager & Director</p></div>
+        <div class="person"><h3>Pooja Pandey Mam</h3><p class="muted">Principal</p></div>
+        <div class="person"><h3>Anurag Sir</h3><p class="muted">Upper Primary Mathematics Teacher</p></div>
+        <div class="person"><h3>Ashutosh Tiwari Sir</h3><p class="muted">Sanskrit Teacher</p></div>
+        <div class="person"><h3>Aakash Sir</h3><p class="muted">IT Teacher</p></div> 
+        <div class="person"><h3>Tripti Mam</h3><p class="muted">Science Teacher</p></div>
+        <div class="person"><h3>Triratna Prakash</h3><p class="muted">English Grammar Teacher</p></div>
+        <div class="person"><h3>Sujeet Sir</h3><p class="muted">English Literature</p></div>
+        <div class="person"><h3>Ankush Sir</h3><p class="muted">Lab Teacher</p></div>
+        <div class="person"><h3>Rohit Sir</h3><p class="muted">Primary Mathematics Teacher</p></div>
+        <div class="person"><h3>Ashwini Sir</h3><p class="muted">Social Science Teacher</p></div>
+        <div class="person"><h3>Virender Sir</h3><p class="muted">Hindi Teacher</p></div>
+        <div class="person"><h3>Dhanesh Sir</h3><p class="muted">Physical Education Teacher</p></div>
+        <div class="person"><h3>Bushra Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Saziya Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Tashida Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Diksha Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Sarita Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Sweta Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Puja Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Neelu Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Khushi Mam</h3><p class="muted">Teacher</p></div>
+        <div class="person"><h3>Kriti Mam</h3><p class="muted">Teacher</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="wrap">
+      <h2>Science quiz</h2>
+      <div class="row">
+        <label for="quizFor">Quiz for:</label>
+        <select id="quizFor">
+          <option value="student">Student</option><option value="parent">Parent</option>
+          <option value="teacher">Teacher</option><option value="guest">Guest</option>
+        </select>
+      </div>
+      <div id="quizBox" class="quiz-box"></div>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <div class="wrap">
+      <h2>School assistant</h2>
+      <p style="margin-bottom:12px">Tap a topic or type your question.</p>
+      <div class="chips">
+        <button class="chip" data-q="Principal">Principal</button>
+        <button class="chip" data-q="Location">Location</button>
+        <button class="chip" data-q="Timings">Timings</button>
+        <button class="chip" data-q="Computer Lab">Computer lab</button>
+        <button class="chip" data-q="Library">Library</button>
+        <button class="chip" data-q="Uniform">Uniform</button>
+      </div>
+      <div id="chatBox" aria-live="polite">
+        <div class="bot">Namaste! Ask me about our principal, timings, location, lab, library or uniform.</div>
+      </div>
+      <div class="chat-row">
+        <input id="userInput" aria-label="Your question" placeholder="Type your question">
+        <button class="btn" id="sendBtn" type="button">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="feedback">
+    <div class="wrap">
+      <h2>Share your feedback</h2>
+      <div class="split">
+        <form id="fbForm">
+          <div><label for="fbName">Your name</label><input id="fbName" required></div>
+          <div>
+            <label for="fbRole">I am a</label>
+            <select id="fbRole"><option>Student</option><option>Parent</option><option>Teacher</option><option>Visitor</option></select>
+          </div>
+          <div>
+            <label id="fbRateLabel">Your rating</label>
+            <div class="stars" role="radiogroup" aria-labelledby="fbRateLabel">
+              <input type="radio" name="fbRating" id="s5" value="5"><label for="s5" title="5 stars">&#9733;</label>
+              <input type="radio" name="fbRating" id="s4" value="4"><label for="s4" title="4 stars">&#9733;</label>
+              <input type="radio" name="fbRating" id="s3" value="3"><label for="s3" title="3 stars">&#9733;</label>
+              <input type="radio" name="fbRating" id="s2" value="2"><label for="s2" title="2 stars">&#9733;</label>
+              <input type="radio" name="fbRating" id="s1" value="1"><label for="s1" title="1 star">&#9733;</label>
+            </div>
+          </div>
+          <div><label for="fbMsg">Your feedback</label><textarea id="fbMsg" rows="4" required></textarea></div>
+          <button class="btn" type="submit">Submit feedback</button>
+          <p id="fbThanks" class="thanks" role="status">Thank you! Your feedback has been added.</p>
+        </form>
+        <div>
+          <h3 style="margin-bottom:12px">What visitors say</h3>
+          <div id="fbList"><p class="muted">No feedback yet. Be the first to write one!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devfeedback">
+    <div class="wrap">
+      <h2>Feedback for the website creator</h2>
+      <p style="margin-bottom:20px">This website was designed and developed by <b>Alhamd Ansari</b>. Tell Alhamd what you like and what can be improved.</p>
+      <div class="split">
+        <form id="devForm">
+          <div><label for="devName">Your name</label><input id="devName" required></div>
+          <div>
+            <label id="devRateLabel">Rate this website</label>
+            <div class="stars" role="radiogroup" aria-labelledby="devRateLabel">
+              <input type="radio" name="devRating" id="d5" value="5"><label for="d5" title="5 stars">&#9733;</label>
+              <input type="radio" name="devRating" id="d4" value="4"><label for="d4" title="4 stars">&#9733;</label>
+              <input type="radio" name="devRating" id="d3" value="3"><label for="d3" title="3 stars">&#9733;</label>
+              <input type="radio" name="devRating" id="d2" value="2"><label for="d2" title="2 stars">&#9733;</label>
+              <input type="radio" name="devRating" id="d1" value="1"><label for="d1" title="1 star">&#9733;</label>
+            </div>
+          </div>
+          <div><label for="devMsg">Your feedback for Alhamd</label><textarea id="devMsg" rows="4" required></textarea></div>
+          <button class="btn" type="submit">Send feedback to Alhamd</button>
+          <p id="devThanks" class="thanks" role="status">Thank you! Alhamd appreciates your feedback.</p>
+        </form>
+        <div>
+          <h3 style="margin-bottom:12px">What visitors say about the website</h3>
+          <div id="devList"><p class="muted">No feedback yet. Be the first to write one!</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact us</h2>
+      <p><b>Address:</b> Baresar, Zamania, Ghazipur (U.P.)</p>
+      <p style="margin-bottom:20px"><b>Phone:</b> <a href="tel:+919569043629">+91 95690 43629</a></p>
+      <div class="map-buttons">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=25.381915,83.541655" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="btn" href="https://maps.apple.com/?daddr=25.381915,83.541655&q=S.R.S%20International%20School" target="_blank" rel="noopener">Open in Apple Maps</a>
+      </div>
+      <iframe class="map-frame" title="S.R.S International School on the map" src="https://maps.google.com/maps?q=25.381915,83.541655&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+
+<footer>
+  <p>&copy; 2026 S.R.S International School</p>
+  <p>Website designed and developed by <b>Alhamd Ansari</b>. <a href="#devfeedback">Give feedback</a></p>
+</footer>
+
+<script>
+  "use strict";
+
+  /* ---------- Data (edit here) ---------- */
+  const NOTICES = [
+    { day: "19", month: "Dec", tag: "Science Exhibition", title: "Annual Science Exhibition", text: "Projects by our students. Principal Mrs. Pooja Pandey, parents and visitors are welcome. Visit our Computer Science stall!" },
+    { day: "15", month: "Dec", tag: "Academics", title: "CBSE practical and lab assessments", text: "Computer Science, Physics and Chemistry practicals are held in the labs from 9:00 AM." },
+    { day: "--", month: "Winter", tag: "Transport", title: "Bus and winter timings", text: "Buses on the Zamania Station and Dildarnagar routes arrive 10 minutes before assembly." }
+  ];
+
+  /* Paste your Formspree (or similar) form URL to save registrations and feedback permanently.
+     Leave empty to keep everything on the visitor's own phone only. */
+  const FORM_ENDPOINT = "";
+
+  /* ---------- Team (edit here) ----------
+     group must be one of GROUPS. photo is optional: put the image in the "photos" folder.
+     Without a photo, the person's initials are shown. */
+  const GROUPS = ["Management", "Teachers", "Drivers", "Staff", "Cleaners", "Helpers", "Workers"];
+  const STAFF = [
+    { name: "Pooja Pandey", role: "Principal", group: "Management", photo: "photos/pooja-pandey.jpg" },
+    // { name: "Name Here", role: "School Manager", group: "Management", photo: "photos/manager.jpg" },
+    { name: "Anurag Yadav", role: "Teacher", group: "Teachers", photo: "photos/anurag-yadav.jpg" },
+    { name: "Ashutosh Tiwari", role: "Teacher", group: "Teachers", photo: "photos/ashutosh-tiwari.jpg" },
+    { name: "Aakash Giri", role: "Teacher", group: "Teachers", photo: "photos/aakash-giri.jpg" }
+    // { name: "Name Here", role: "Bus Driver", group: "Drivers", photo: "photos/driver1.jpg" },
+    // { name: "Name Here", role: "Office Staff", group: "Staff", photo: "photos/staff1.jpg" },
+    // { name: "Name Here", role: "Cleaner", group: "Cleaners", photo: "photos/cleaner1.jpg" },
+    // { name: "Name Here", role: "Helper", group: "Helpers", photo: "photos/helper1.jpg" },
+    // { name: "Name Here", role: "Worker", group: "Workers", photo: "photos/worker1.jpg" }
+  ];
+
+  const SCHEDULES = {
+    "10": [["1st", "08:30 – 09:15", "Mathematics"], ["2nd", "09:15 – 10:00", "Science (Physics / Chemistry)"], ["3rd", "10:00 – 10:45", "Computer Science / IT"], ["4th", "11:15 – 12:00", "English Language and Literature"], ["5th", "12:00 – 12:45", "Social Science"]],
+    "9":  [["1st", "08:30 – 09:15", "Science"], ["2nd", "09:15 – 10:00", "Social Science"], ["3rd", "10:00 – 10:45", "Mathematics"], ["4th", "11:15 – 12:00", "Computer Applications"], ["5th", "12:00 – 12:45", "Hindi"]],
+    "8":  [["1st", "08:30 – 09:15", "Hindi"], ["2nd", "09:15 – 10:00", "Mathematics"], ["3rd", "10:00 – 10:45", "General Science"], ["4th", "11:15 – 12:00", "Computer and Coding"], ["5th", "12:00 – 12:45", "Social Science"]]
+  };
+
+  const ANSWERS = [
+    { keys: ["principal", "head", "pooja"], reply: "The Principal is Mrs. Pooja Pandey. Visitors can meet her during office hours, 10:00 AM – 12:30 PM." },
+    { keys: ["location", "address", "where"], reply: "We are at Baresar, Zamania, District Ghazipur, Uttar Pradesh." },
+    { keys: ["time", "timing", "hours"], reply: "School hours are 8:30 AM to 2:00 PM, Monday to Saturday." },
+    { keys: ["lab", "computer"], reply: "Our Computer Science lab is set up for practical coding in HTML, Python and AI applications." },
+    { keys: ["library"], reply: "The library is open 9:00 AM to 1:30 PM with NCERT and reference books." },
+    { keys: ["uniform"], reply: "Regular uniform on Mon, Tue, Thu and Fri. House uniform on Wednesday and Saturday." }
+  ];
+  const FALLBACK = "I can help with the principal, location, timings, computer lab, library and uniform.";
+
+  /* ---------- Helpers ---------- */
+  const $ = id => document.getElementById(id);
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  /* ---------- Menu ---------- */
+  const nav = $("nav"), menuBtn = $("menuBtn");
+  menuBtn.addEventListener("click", () => {
+    menuBtn.setAttribute("aria-expanded", nav.classList.toggle("open"));
+  });
+  nav.addEventListener("click", e => {
+    if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+  });
+
+  /* ---------- Notices ---------- */
+  NOTICES.forEach(n => {
+    const date = el("div", "date");
+    date.append(el("span", "", n.day), n.month);
+    const body = el("div");
+    body.append(el("div", "tag", n.tag), el("h3", "", n.title), el("p", "muted", n.text));
+    const row = el("div", "notice");
+    row.append(date, body);
+    $("noticeList").append(row);
+  });
+
+  /* ---------- Timetable ---------- */
+  function renderTimetable() {
+    const body = $("ttBody");
+    body.textContent = "";
+    SCHEDULES[$("classSelect").value].forEach(([period, time, subject]) => {
+      const tr = el("tr");
+      const subjectCell = el("td");
+      subjectCell.append(el("b", "", subject));
+      tr.append(el("td", "", period), el("td", "", time), subjectCell);
+      body.append(tr);
+    });
+  }
+  $("classSelect").addEventListener("change", renderTimetable);
+  renderTimetable();
+
+  /* ---------- Assistant ---------- */
+  const chatBox = $("chatBox"), chatInput = $("userInput");
+
+  function addMessage(type, text) {
+    chatBox.append(el("div", type, text));
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function ask(question) {
+    question = question.trim();
+    if (!question) return;
+    addMessage("me", question);
+    const q = question.toLowerCase();
+    const match = ANSWERS.find(a => a.keys.some(k => q.includes(k)));
+    setTimeout(() => addMessage("bot", match ? match.reply : FALLBACK), 250);
+    chatInput.value = "";
+  }
+
+  $("sendBtn").addEventListener("click", () => ask(chatInput.value));
+  chatInput.addEventListener("keydown", e => { if (e.key === "Enter") ask(chatInput.value); });
+  document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => ask(chip.dataset.q)));
+
+  /* ---------- Feedback (listed on the page until it is refreshed) ---------- */
+  function setupFeedback({ form, list, thanks, rating, name, message, role }) {
+    $(form).addEventListener("submit", e => {
+      e.preventDefault();
+      const output = $(list);
+      output.querySelector("p")?.remove();
+
+      const picked = document.querySelector(`input[name="${rating}"]:checked`);
+      const who = $(name).value + (role ? ", " + $(role).value : "");
+      const item = el("div", "fb-item");
+      item.append(el("div", "rate", picked ? "\u2605".repeat(+picked.value) : ""), el("p", "", $(message).value), el("div", "meta", who));
+      output.prepend(item);
+
+      send(form, { name: $(name).value, role: role ? $(role).value : "", rating: picked ? +picked.value : 0, message: $(message).value });
+
+      e.target.reset();
+      const note = $(thanks);
+      note.style.display = "block";
+      setTimeout(() => { note.style.display = "none"; }, 3000);
+    });
+  }
+
+  setupFeedback({ form: "fbForm", list: "fbList", thanks: "fbThanks", rating: "fbRating", name: "fbName", message: "fbMsg", role: "fbRole" });
+  setupFeedback({ form: "devForm", list: "devList", thanks: "devThanks", rating: "devRating", name: "devName", message: "devMsg" });
+
+  /* ---------- Saving data ---------- */
+  function send(kind, data) {
+    if (!FORM_ENDPOINT) return;
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ kind, ...data })
+    }).catch(() => {});
+  }
+  function saveLocal(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+  function loadLocal(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+  function showToast(message) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 2500);
+  }
+
+  /* ---------- Languages: [Hindi, Urdu, Sanskrit]; English is read from the page ---------- */
+  const LANGS = { en: -1, hi: 0, ur: 1, sa: 2 };
+  const EN = {
+    regDone: "Registered! Welcome, ", errGmail: "Please enter a valid @gmail.com address.", errEmail: "Please enter a valid email address.",
+    shareMsg: "Link copied!", qNext: "Next", qAgain: "Play again", qScore: "Your score", qQ: "Question"
+  };
+  const T = {
+    about: ["हमारे बारे में", "ہمارے بارے میں", "अस्माकं विषये"],
+    events: ["कार्यक्रम", "تقریبات", "कार्यक्रमाः"],
+    register: ["पंजीकरण", "رجسٹریشن", "पञ्जीकरणम्"],
+    timetable: ["समय सारणी", "ٹائم ٹیبل", "समयसारणी"],
+    exams: ["परीक्षा", "امتحانات", "परीक्षाः"],
+    team: ["हमारी टीम", "ہماری ٹیم", "अस्माकं दलम्"],
+    quiz: ["क्विज़", "کوئز", "प्रश्नोत्तरी"],
+    ask: ["सहायक", "معاون", "सहायकः"],
+    feedback: ["प्रतिक्रिया", "رائے", "प्रतिक्रिया"],
+    contact: ["संपर्क", "رابطہ", "सम्पर्कः"],
+    heroTitle: ["विज्ञान प्रदर्शनी 2026", "سائنس نمائش 2026", "विज्ञानप्रदर्शनी 2026"],
+    heroText: ["एस.आर.एस इंटरनेशनल स्कूल में आपका स्वागत है। हमारे छात्रों के प्रोजेक्ट देखें, स्कूल की सूचनाएँ पढ़ें और सहायक से कुछ भी पूछें।", "ایس آر ایس انٹرنیشنل اسکول میں خوش آمدید۔ طلبہ کے پراجیکٹس دیکھیں، اسکول کے نوٹس پڑھیں اور ہمارے معاون سے کچھ بھی پوچھیں۔", "एस.आर.एस इन्टरनेशनल विद्यालये स्वागतम्। छात्राणां परियोजनाः पश्यत, सूचनाः पठत, सहायकं च किमपि पृच्छत।"],
+    seeEvents: ["कार्यक्रम देखें", "تقریبات دیکھیں", "कार्यक्रमान् पश्यत"],
+    share: ["शेयर करें", "شیئر کریں", "साझां कुरुत"],
+    saveDate: ["तारीख सहेजें", "تاریخ محفوظ کریں", "तिथिं रक्षत"],
+    hAbout: ["हमारे स्कूल के बारे में", "ہمارے اسکول کے بارے میں", "अस्माकं विद्यालयस्य विषये"],
+    hEvents: ["कार्यक्रम और सूचनाएँ", "تقریبات اور نوٹس", "कार्यक्रमाः सूचनाश्च"],
+    hTime: ["कक्षा समय सारणी", "کلاس ٹائم ٹیبل", "कक्षासमयसारणी"],
+    hExam: ["परीक्षा तिथि-सूची", "امتحان کی ڈیٹ شیٹ", "परीक्षातिथिसूची"],
+    hAsk: ["स्कूल सहायक", "اسکول معاون", "विद्यालयसहायकः"],
+    hFb: ["अपनी प्रतिक्रिया दें", "اپنی رائے دیں", "स्वप्रतिक्रियां ददतु"],
+    hDev: ["वेबसाइट निर्माता के लिए प्रतिक्रिया", "ویب سائٹ بنانے والے کے لیے رائے", "जालस्थलनिर्मात्रे प्रतिक्रिया"],
+    hContact: ["हमसे संपर्क करें", "ہم سے رابطہ کریں", "अस्मान् सम्पर्कयत"],
+    hReg: ["आगंतुक पंजीकरण", "وزیٹر رجسٹریشن", "आगन्तुकपञ्जीकरणम्"],
+    hQuiz: ["विज्ञान क्विज़", "سائنس کوئز", "विज्ञानप्रश्नोत्तरी"],
+    regIntro: ["अपनी Gmail या Apple ID ईमेल से पंजीकरण करें, या अतिथि के रूप में आगे बढ़ें। केवल प्रदर्शनी के लिए आपका नाम और ईमेल सहेजा जाएगा। पासवर्ड की ज़रूरत नहीं है।", "اپنی جی میل یا ایپل آئی ڈی ای میل سے رجسٹر کریں، یا مہمان کے طور پر آگے بڑھیں۔ صرف نمائش کے لیے آپ کا نام اور ای میل محفوظ ہوگا۔ پاس ورڈ کی ضرورت نہیں۔", "स्वस्य Gmail अथवा Apple ID ईमेलद्वारा पञ्जीकरणं कुरुत, अथवा अतिथिरूपेण अग्रे गच्छत। प्रदर्शनार्थं केवलं नाम ईमेलं च रक्ष्यते। गुप्तशब्दः न आवश्यकः।"],
+    lName: ["आपका नाम", "آپ کا نام", "भवतः नाम"],
+    lType: ["मैं हूँ", "میں ہوں", "अहम् अस्मि"],
+    lEmail: ["ईमेल", "ای میل", "ईमेल"],
+    tStudent: ["छात्र", "طالب علم", "छात्रः"],
+    tParent: ["अभिभावक", "والدین", "अभिभावकः"],
+    tTeacher: ["शिक्षक", "استاد", "शिक्षकः"],
+    tGuest: ["अतिथि", "مہمان", "अतिथिः"],
+    consent: ["मैं इस कार्यक्रम के लिए अपना नाम और ईमेल स्कूल को देने के लिए सहमत हूँ।", "میں اس تقریب کے لیے اپنا نام اور ای میل اسکول کو دینے پر راضی ہوں۔", "अस्य कार्यक्रमस्य कृते स्वनाम ईमेलं च विद्यालयाय दातुम् अनुमन्ये।"],
+    btnReg: ["पंजीकरण करें", "رجسٹر کریں", "पञ्जीकरणं कुरुत"],
+    regDone: ["पंजीकरण हो गया! स्वागत है, ", "رجسٹریشن ہو گئی! خوش آمدید، ", "पञ्जीकृतम्! स्वागतम्, "],
+    errGmail: ["कृपया मान्य @gmail.com पता दर्ज करें।", "براہ کرم درست @gmail.com پتہ درج کریں۔", "कृपया समीचीनं @gmail.com सङ्केतं लिखत।"],
+    errEmail: ["कृपया मान्य ईमेल पता दर्ज करें।", "براہ کرم درست ای میل پتہ درج کریں۔", "कृपया समीचीनं ईमेल सङ्केतं लिखत।"],
+    shareMsg: ["लिंक कॉपी हो गया!", "لنک کاپی ہو گیا!", "लिङ्कः प्रतिलिपितः!"],
+    qFor: ["क्विज़ किसके लिए:", "کوئز برائے:", "प्रश्नोत्तरी कस्यै:"],
+    qNext: ["अगला", "اگلا", "अग्रिमम्"],
+    qAgain: ["फिर खेलें", "دوبارہ کھیلیں", "पुनः क्रीडत"],
+    qScore: ["आपका स्कोर", "آپ کا اسکور", "भवतः अङ्काः"],
+    qQ: ["प्रश्न", "سوال", "प्रश्नः"]
+  };
+  const BIND = [
+    ["nav a[href='#about']", "about"], ["nav a[href='#notices']", "events"], ["nav a[href='#register']", "register"],
+    ["nav a[href='#timetable']", "timetable"], ["nav a[href='#exams']", "exams"], ["nav a[href='#team']", "team"],
+    ["nav a[href='#quiz']", "quiz"], ["nav a[href='#assistant']", "ask"], ["nav a[href='#feedback']", "feedback"], ["nav a[href='#contact']", "contact"],
+    [".hero h1", "heroTitle"], [".hero p", "heroText"], ["#seeEvents", "seeEvents"], ["#shareBtn", "share"], ["#icsBtn", "saveDate"],
+    ["#about h2", "hAbout"], ["#notices h2", "hEvents"], ["#timetable h2", "hTime"], ["#exams h2", "hExam"], ["#team h2", "team"],
+    ["#assistant h2", "hAsk"], ["#feedback h2", "hFb"], ["#devfeedback h2", "hDev"], ["#contact h2", "hContact"],
+    ["#register h2", "hReg"], ["#quiz h2", "hQuiz"], ["#regIntro", "regIntro"], ["label[for=regName]", "lName"],
+    ["label[for=regType]", "lType"], ["label[for=regEmail]", "lEmail"], ["#consentText", "consent"], ["#regBtn", "btnReg"],
+    ["label[for=quizFor]", "qFor"], ["#mGuest", "tGuest"],
+    ["#regType option[value=student], #quizFor option[value=student]", "tStudent"],
+    ["#regType option[value=parent], #quizFor option[value=parent]", "tParent"],
+    ["#regType option[value=teacher], #quizFor option[value=teacher]", "tTeacher"],
+    ["#regType option[value=guest], #quizFor option[value=guest]", "tGuest"]
+  ];
+  let lang = "en";
+
+  function t(key) {
+    const i = LANGS[lang];
+    return i >= 0 && T[key] ? T[key][i] : EN[key];
+  }
+
+  function applyLang(code) {
+    lang = code in LANGS ? code : "en";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+    BIND.forEach(([selector, key]) => document.querySelectorAll(selector).forEach(node => {
+      if (!node.dataset.en) node.dataset.en = node.textContent;
+      node.textContent = LANGS[lang] >= 0 && T[key] ? T[key][LANGS[lang]] : node.dataset.en;
+    }));
+    $("lang").value = lang;
+    saveLocal("srs-lang", lang);
+    renderQuiz();
+  }
+  $("lang").addEventListener("change", e => applyLang(e.target.value));
+
+  /* ---------- Share and calendar ---------- */
+  $("shareBtn").addEventListener("click", async () => {
+    const data = { title: document.title, text: "Visit the S.R.S Science Exhibition 2026!", url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(location.href); showToast(t("shareMsg")); }
+    } catch (e) { /* share sheet closed */ }
+  });
+
+  $("icsBtn").addEventListener("click", () => {
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SRS School//Science Exhibition//EN", "BEGIN:VEVENT",
+      "UID:srs-science-exhibition-2026@srs-school", "DTSTAMP:20261214T000000Z",
+      "DTSTART;VALUE=DATE:20261219", "DTEND;VALUE=DATE:20261220",
+      "SUMMARY:S.R.S Science Exhibition 2026",
+      "LOCATION:S.R.S International School\\, Baresar\\, Zamania\\, Ghazipur",
+      "GEO:25.381915;83.541655", "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    const link = el("a");
+    link.href = url;
+    link.download = "science-exhibition-2026.ics";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  /* ---------- Quiz (one set per visitor type; edit questions here) ---------- */
+  const QUIZZES = {
+    student: [
+      { q: "What is the SI unit of electric current?", a: ["Volt", "Ampere", "Ohm", "Watt"], c: 1 },
+      { q: "Which gas do plants take in for photosynthesis?", a: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], c: 2 },
+      { q: "What is the chemical symbol for sodium?", a: ["So", "Sd", "Na", "S"], c: 2 },
+      { q: "Which lens corrects short-sightedness (myopia)?", a: ["Concave", "Convex", "Cylindrical", "Plane"], c: 0 },
+      { q: "About how fast does light travel in a vacuum?", a: ["3 × 10⁵ m/s", "3 × 10⁸ m/s", "3 × 10¹⁰ m/s", "3 × 10³ m/s"], c: 1 }
+    ],
+    parent: [
+      { q: "Which planet is known as the Red Planet?", a: ["Venus", "Jupiter", "Mars", "Mercury"], c: 2 },
+      { q: "How many bones does an adult human body have?", a: ["106", "206", "306", "406"], c: 1 },
+      { q: "At sea level, water boils at what temperature?", a: ["90 °C", "100 °C", "110 °C", "120 °C"], c: 1 },
+      { q: "Which vitamin does sunlight help our body make?", a: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], c: 2 },
+      { q: "Who formulated the three laws of motion?", a: ["Einstein", "Newton", "Galileo", "Faraday"], c: 1 }
+    ],
+    teacher: [
+      { q: "Which approach has students build understanding through hands-on investigation?", a: ["Rote learning", "Inquiry-based learning", "Dictation", "Lecture only"], c: 1 },
+      { q: "In the revised Bloom's taxonomy, which is the highest-order skill?", a: ["Remember", "Apply", "Analyse", "Create"], c: 3 },
+      { q: "In a titration, the point where the indicator changes colour is the…", a: ["Start point", "End point", "Boiling point", "Melting point"], c: 1 },
+      { q: "A solution with pH 7 is…", a: ["Acidic", "Basic", "Neutral", "Corrosive"], c: 2 },
+      { q: "Newton's third law says every action has…", a: ["No reaction", "A smaller reaction", "An equal and opposite reaction", "A delayed reaction"], c: 2 }
+    ],
+    guest: [
+      { q: "What is H₂O commonly called?", a: ["Salt", "Water", "Air", "Sugar"], c: 1 },
+      { q: "Which is the largest planet in our solar system?", a: ["Earth", "Mars", "Saturn", "Jupiter"], c: 3 },
+      { q: "Which organ pumps blood around the body?", a: ["Heart", "Lungs", "Liver", "Kidney"], c: 0 },
+      { q: "What force pulls objects towards the Earth?", a: ["Magnetism", "Friction", "Gravity", "Wind"], c: 2 },
+      { q: "What do bees make?", a: ["Silk", "Honey", "Milk", "Wax paper"], c: 1 }
+    ]
+  };
+  let quizIndex = 0, quizScore = 0;
+
+  function renderQuiz() {
+    const set = QUIZZES[$("quizFor").value], box = $("quizBox");
+    box.textContent = "";
+    if (quizIndex >= set.length) {
+      const again = el("button", "btn", t("qAgain"));
+      again.type = "button";
+      again.style.marginTop = "14px";
+      again.addEventListener("click", () => { quizIndex = 0; quizScore = 0; renderQuiz(); });
+      box.append(el("h3", "", t("qScore") + ": " + quizScore + " / " + set.length), again);
+      return;
+    }
+    const q = set[quizIndex];
+    let answered = false;
+    const next = el("button", "btn", t("qNext"));
+    next.type = "button";
+    next.hidden = true;
+    next.addEventListener("click", () => { quizIndex++; renderQuiz(); });
+    const options = q.a.map((text, i) => {
+      const btn = el("button", "opt", text);
+      btn.type = "button";
+      btn.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        if (i === q.c) quizScore++; else btn.classList.add("wrong");
+        options[q.c].classList.add("right");
+        next.hidden = false;
+      });
+      return btn;
+    });
+    box.append(el("p", "muted", t("qQ") + " " + (quizIndex + 1) + " / " + set.length), el("h3", "", q.q), ...options, next);
+  }
+  $("quizFor").addEventListener("change", () => { quizIndex = 0; quizScore = 0; renderQuiz(); });
+
+  /* ---------- Registration ---------- */
+  function syncMethod() {
+    const guest = document.querySelector('input[name="method"]:checked').value === "guest";
+    $("emailBox").hidden = guest;
+    $("regEmail").required = !guest;
+  }
+  document.querySelectorAll('input[name="method"]').forEach(r => r.addEventListener("change", syncMethod));
+
+  function showWelcome(visitor) {
+    const status = $("regStatus");
+    status.textContent = t("regDone") + visitor.name;
+    status.style.display = "block";
+  }
+
+  $("regForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const method = document.querySelector('input[name="method"]:checked').value;
+    const email = $("regEmail").value.trim();
+    const error = $("regError");
+    error.textContent = "";
+    if (method === "gmail" && !/^[^\s@]+@(gmail|googlemail)\.com$/i.test(email)) { error.textContent = t("errGmail"); return; }
+    if (method === "apple" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = t("errEmail"); return; }
+
+    const visitor = { name: $("regName").value.trim(), type: $("regType").value, method, email: method === "guest" ? "" : email, time: new Date().toISOString() };
+    saveLocal("srs-visitor", JSON.stringify(visitor));
+    send("registration", visitor);
+    showWelcome(visitor);
+    $("quizFor").value = visitor.type;
+    quizIndex = 0; quizScore = 0;
+    renderQuiz();
+  });
+
+
+  /* ---------- Theme (light / dark) ---------- */
+  const root = document.documentElement, themeBtn = $("themeBtn");
+  const systemDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
+
+  function setTheme(mode, save) {
+    root.dataset.theme = mode;
+    themeBtn.textContent = mode === "dark" ? "☀" : "☾";
+    if (save) saveLocal("srs-theme", mode);
+  }
+  themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
+  setTheme(root.dataset.theme || (systemDark() ? "dark" : "light"), false);
+
+  /* ---------- Start ---------- */
+  syncMethod();
+  try {
+    const saved = JSON.parse(loadLocal("srs-visitor"));
+    if (saved && saved.name) { $("quizFor").value = saved.type; showWelcome(saved); }
+  } catch (e) {}
+  applyLang(loadLocal("srs-lang") || "en");
+</script>
+</body>
+</html>
